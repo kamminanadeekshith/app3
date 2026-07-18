@@ -1,0 +1,11 @@
+{
+  "name": "tap-and-save-mcp-root",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "preinstall": "cd mcp-server && npm install",
+    "build": "cd mcp-server && npm run build",
+    "start": "cd mcp-server && npm run start",
+    "dev": "cd mcp-server && npm run dev"
+  }
+}
