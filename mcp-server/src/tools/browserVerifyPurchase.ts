@@ -5,13 +5,13 @@ export class BrowserTools {
     name: 'browser_verify_purchase',
     description:
       "Evaluates an external purchase (a URL or item name plus price) against the " +
-      "user's Daily wallet budget and active savings goals, returning whether the " +
+      "user's Main wallet budget and active savings goals, returning whether the " +
       "purchase fits comfortably or would eat into locked savings.",
     inputSchema: z.object({
       itemName: z.string().describe('Name of the product or service being considered'),
       url: z.string().url().optional().describe('Optional product URL'),
-      price: z.number().positive().describe('Price of the item'),
-      dailyWalletBalance: z.number().describe("User's current Daily wallet balance"),
+      price: z.number().positive().describe('Price of the item in INR (₹)'),
+      mainWalletBalance: z.number().describe("User's current Main wallet balance"),
       activeGoalTitles: z.array(z.string()).optional().describe('Titles of active savings goals'),
     }),
   })
@@ -19,16 +19,16 @@ export class BrowserTools {
     itemName: string;
     url?: string;
     price: number;
-    dailyWalletBalance: number;
+    mainWalletBalance: number;
     activeGoalTitles?: string[];
   }) {
-    const fitsInDaily = input.price <= input.dailyWalletBalance;
+    const fitsInMain = input.price <= input.mainWalletBalance;
     const goals = input.activeGoalTitles ?? [];
 
-    const verdict = fitsInDaily ? 'fits_budget' : 'would_require_savings';
-    const message = fitsInDaily
-      ? `"${input.itemName}" at $${input.price.toFixed(2)} fits within your Daily wallet balance of $${input.dailyWalletBalance.toFixed(2)}.`
-      : `"${input.itemName}" at $${input.price.toFixed(2)} exceeds your Daily wallet balance ($${input.dailyWalletBalance.toFixed(2)}).` +
+    const verdict = fitsInMain ? 'fits_budget' : 'would_require_savings';
+    const message = fitsInMain
+      ? `"${input.itemName}" at ₹${input.price.toFixed(2)} fits within your Main wallet balance of ₹${input.mainWalletBalance.toFixed(2)}.`
+      : `"${input.itemName}" at ₹${input.price.toFixed(2)} exceeds your Main wallet balance (₹${input.mainWalletBalance.toFixed(2)}).` +
         (goals.length ? ` Covering it would likely dip into savings goals: ${goals.join(', ')}.` : '');
 
     return { verdict, message };

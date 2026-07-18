@@ -1,0 +1,7 @@
+{
+  "version": "1",
+  "app": {
+    "type": "mcp",
+    "root": "mcp-server"
+  }
+}
