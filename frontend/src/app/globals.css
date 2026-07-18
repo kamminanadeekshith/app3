@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+html,
+body {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: rgba(97, 201, 255, 0.35);
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink text-surface font-body font-semibold
+    px-6 py-2.5 border-2 border-ink hover:bg-ink-soft active:scale-[0.98] transition disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink bg-surface
+    text-ink font-body font-semibold px-6 py-2.5 hover:bg-surface-alt active:scale-[0.98] transition disabled:opacity-50;
+  }
+
+  .vault-card {
+    @apply bg-surface border-2 border-ink rounded-3xl shadow-md p-6;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-full border-2 border-ink bg-surface text-ink placeholder:text-ink/40 font-body focus:outline-none focus:ring-2 focus:ring-brand transition;
+  }
+}
