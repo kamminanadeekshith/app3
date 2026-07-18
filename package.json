@@ -3,8 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "postinstall": "cd mcp-server && npm install",
-    "build": "cd mcp-server && npm run build",
+    "build": "cd mcp-server && npm install && npm run build",
     "start": "node mcp-server/dist/main.js",
     "dev": "cd mcp-server && npm run dev"
   }
